@@ -1,0 +1,28 @@
+Prerequisites: Node.js 18+, npm, and Adobe I/O CLI (npm install -g @Adobe/aio-cli), plus access to an App Builder-enabled org.
+1. Extract and install
+unzip custom-delivery-urls.zip
+cd custom-delivery-urls
+npm install
+2. Log in to Adobe
+aio login
+3. Connect to their own App Builder project
+aio console org select
+aio console project select
+aio console workspace select Stage
+aio app use
+
+4. Test in Local Environment
+aio app run
+Sample Content Hub URL to test: https://experience.adobe.com/?devMode=true&ext=https://localhost:9080&repo=delivery-p12345-e123456-….
+
+5. Deploy
+aio where
+aio app deploy
+
+6. Test both surfaces
+- Asset Details tab: open any asset → find the Rendition URLs tab in the side rail → see grouped URLs (Original / Static / Presets / Smart Crops) → click Copy.
+- Selection Bar: select exactly 1 asset → click the Rendition URLs button → modal shows the same list.
+7. (Optional) Set their custom domain
+Edit src/aem-assets-contenthub-1/web-src/src/components/Constants.js:
+export const CUSTOM_DOMAIN = 'https://assets.theircompany.com';
+Leave empty to use the AEM delivery host as-is. Dev server hot-reloads on save.
